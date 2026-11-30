@@ -45,7 +45,11 @@ html, body, a, button, label, .card, .dl-btn { cursor: auto !important; }
 (function(){
   function kill(){ document.querySelectorAll('.gcursor').forEach(function(n){ n.remove(); }); }
   kill();
-  new MutationObserver(kill).observe(document.body, { childList: true, subtree: false });
+  function watch(){
+    if (document.body) new MutationObserver(kill).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) watch();
+  else document.addEventListener('DOMContentLoaded', watch, { once: true });
 })();
 </script>
 
