@@ -181,6 +181,12 @@ header.site{backdrop-filter:none;-webkit-backdrop-filter:none}
   <div class="lb-count" id="lbCount"></div>
 </div>
 </main><style id="page-css">
+/* ═══ Плеер на /get: скрыт по умолчанию НА ВСЕХ ширинах ═══
+   (в share-css translateY(110%) только при min-width:641px — на мобиле
+   плеер торчал всегда). JS-гейт добавит .shown только если эфир играл. */
+.player{transform:translateY(110%);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.player.shown{transform:none}
+@media (prefers-reduced-motion: reduce){.player{transform:none;transition:none}}
 /* ═══ ФОН СТРАНИЦЫ /get: глубокий, тихий ═══
    — убраны анимированные полосы и яркие диагонали critical-css;
    — тёмная студийная градиентная база + 3 приглушённых световых пятна
