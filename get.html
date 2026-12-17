@@ -116,8 +116,9 @@ header.site{backdrop-filter:none;-webkit-backdrop-filter:none}
   </div>
 
   <div class="app-cta reveal">
-    <a class="dl-btn dl-big" href="https://radio.ebxm.ru/app/ebx.apk" download>⬇ СКАЧАТЬ С СЕРВЕРА СТАНЦИИ</a>
-    <p class="note">При установке разреши «неизвестные источники» — это нормально. Обновления приложение проверяет само.</p>
+    <a class="dl-btn dl-big" href="https://www.rustore.ru/catalog/app/ru.ebxm.radio" target="_blank" rel="noopener">⬇ УСТАНОВИТЬ ИЗ RUSTORE</a>
+    <a class="dl-btn" href="https://radio.ebxm.ru/app/ebx.apk" download>Скачать APK с сервера станции</a>
+    <p class="note">В RuStore обновления приходят сами. APK — для ручной установки: разреши «неизвестные источники», приложение проверяет обновления само.</p>
   </div>
 
   <!-- лента скриншотов -->
@@ -137,9 +138,9 @@ header.site{backdrop-filter:none;-webkit-backdrop-filter:none}
 
   <!-- источники -->
   <div class="grid g3">
-    <article class="card reveal"><div class="num">AP-01</div><h3>С сервера станции</h3><p>Прямая загрузка APK с нашего сервера — без посредников и каталогов. Честная установка, честные обновления.</p><a class="dl-btn" href="https://radio.ebxm.ru/app/ebx.apk" download>Скачать APK</a>
+    <article class="card reveal"><div class="num">AP-01</div><h3>RuStore</h3><p>Установи из официального российского каталога — обновления приходят автоматически, без ручной загрузки.</p><a class="dl-btn" href="https://www.rustore.ru/catalog/app/ru.ebxm.radio" target="_blank" rel="noopener">Открыть в RuStore</a></article>
+    <article class="card reveal"><div class="num">AP-02</div><h3>С сервера станции</h3><p>Прямая загрузка APK с нашего сервера — без посредников и каталогов. Честная установка, честные обновления.</p><a class="dl-btn" href="https://radio.ebxm.ru/app/ebx.apk" download>Скачать APK</a>
       <p class="note">При установке разреши «неизвестные источники» — это нормально. Обновления приложение проверяет само. <a href="https://radio.ebxm.ru/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p></article>
-    <article class="card reveal"><div class="num">AP-02</div><h3>RuStore</h3><p>Приложение проходит модерацию Vitrum/Мегафон-фонда. Как только карточка станет доступной, ссылка появится здесь.</p><span class="soon-tag">Скоро</span></article>
     <article class="card reveal"><div class="num">AP-03</div><h3>NashStore</h3><p>Независимый российский каталог. Приложение на модерации — следи за новостями в Telegram-канале экипажа.</p><span class="soon-tag">Скоро</span></article>
   </div>
 
@@ -238,7 +239,12 @@ body::after{ opacity:.045 !important; }
   border:1px solid rgba(185,189,196,.08);
   border-radius:12px;
   padding:20px 22px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
 }
+.app-cta .note{flex-basis:100%;}
 /* кнопка скачивания — акцент, стекло с красной подсветкой */
 .dl-btn{
   background: rgba(26,26,30,.6);
