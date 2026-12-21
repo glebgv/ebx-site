@@ -118,8 +118,8 @@ header.site{backdrop-filter:none;-webkit-backdrop-filter:none}
   </div>
 
   <div class="app-cta reveal">
-    <a class="dl-btn dl-big" href="https://www.rustore.ru/catalog/app/ru.ebxm.radio" target="_blank" rel="noopener">⬇ УСТАНОВИТЬ ИЗ RUSTORE</a>
-    <a class="dl-btn" href="https://radio.ebxm.ru/app/ebx.apk" download>Скачать APK с сервера станции</a>
+    <a class="dl-btn dl-big" href="https://www.rustore.ru/catalog/app/ru.ebxm.radio" target="_blank" rel="noopener" data-umami-event="download_rustore">⬇ УСТАНОВИТЬ ИЗ RUSTORE</a>
+    <a class="dl-btn" href="https://radio.ebxm.ru/app/ebx.apk" download data-umami-event="download_apk">Скачать APK с сервера станции</a>
     <p class="note">В RuStore обновления приходят сами. APK — для ручной установки: разреши «неизвестные источники», приложение проверяет обновления само.</p>
   </div>
 
@@ -140,8 +140,8 @@ header.site{backdrop-filter:none;-webkit-backdrop-filter:none}
 
   <!-- источники -->
   <div class="grid g3">
-    <article class="card reveal"><div class="num">AP-01</div><h3>RuStore</h3><p>Установи из официального российского каталога — обновления приходят автоматически, без ручной загрузки.</p><a class="dl-btn" href="https://www.rustore.ru/catalog/app/ru.ebxm.radio" target="_blank" rel="noopener">Открыть в RuStore</a></article>
-    <article class="card reveal"><div class="num">AP-02</div><h3>С сервера станции</h3><p>Прямая загрузка APK с нашего сервера — без посредников и каталогов. Честная установка, честные обновления.</p><a class="dl-btn" href="https://radio.ebxm.ru/app/ebx.apk" download>Скачать APK</a>
+    <article class="card reveal"><div class="num">AP-01</div><h3>RuStore</h3><p>Установи из официального российского каталога — обновления приходят автоматически, без ручной загрузки.</p><a class="dl-btn" href="https://www.rustore.ru/catalog/app/ru.ebxm.radio" target="_blank" rel="noopener" data-umami-event="download_rustore">Открыть в RuStore</a></article>
+    <article class="card reveal"><div class="num">AP-02</div><h3>С сервера станции</h3><p>Прямая загрузка APK с нашего сервера — без посредников и каталогов. Честная установка, честные обновления.</p><a class="dl-btn" href="https://radio.ebxm.ru/app/ebx.apk" download data-umami-event="download_apk">Скачать APK</a>
       <p class="note">При установке разреши «неизвестные источники» — это нормально. Обновления приложение проверяет само. <a href="https://radio.ebxm.ru/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p></article>
     <article class="card reveal"><div class="num">AP-03</div><h3>NashStore</h3><p>Независимый российский каталог. Приложение на модерации — следи за новостями в Telegram-канале экипажа.</p><span class="soon-tag">Скоро</span></article>
   </div>
@@ -450,6 +450,21 @@ body::after{ opacity:.045 !important; }
     if (e.key === 'ArrowRight') openLb(cur + 1);
   });
   active();
+})();
+</script>
+
+<!-- Umami: события кнопок (страховка для ссылок без data-attr + play) -->
+<script>
+(function(){
+  function umamiTrack(name, props){ try { if(window.umami) window.umami.track(name, props); } catch(e){} }
+  // play-кнопка радио на странице get
+  var pb = document.getElementById('playBtn');
+  if (pb) pb.addEventListener('click', function(){ umamiTrack('radio_play', {page:'get'}); });
+  // страховка: все .dl-btn без data-umami-event получают событие по href
+  document.querySelectorAll('a.dl-btn:not([data-umami-event])').forEach(function(a){
+    var ev = a.href.indexOf('rustore') !== -1 ? 'download_rustore' : 'download_apk';
+    a.setAttribute('data-umami-event', ev);
+  });
 })();
 </script>
 </body>
