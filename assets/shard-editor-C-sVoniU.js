@@ -1,0 +1,1 @@
+import{_ as r}from"./main-MIBweIz3.js";import"./share-DivpbEPA.js";function i(){document.getElementById("shardEditorCss")||r(()=>import("./shard-editor-Cs9TcJ54.js"),[]).then(t=>{const e=document.createElement("link");e.id="shardEditorCss",e.rel="stylesheet",e.href=t.default,document.head.append(e)})}export{i as initShardEditor};
